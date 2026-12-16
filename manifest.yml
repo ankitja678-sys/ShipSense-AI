@@ -1,0 +1,28 @@
+
+modules:
+  jiraServiceManagement:queuePage:
+    - key: shipsense-ai-hello-world-page
+      resource: main
+      resolver:
+        function: resolver
+      title: ShipSense AI
+
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: main
+    path: static/hello-world/build
+
+permissions:
+  scopes:
+    - read:jira-work
+    - read:servicedesk-request
+
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/78fe53bd-7d40-4ff3-93ef-1d62928646d2
